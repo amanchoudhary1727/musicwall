@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700&family=Kalam:wght@300;400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark, sophisticated palette */
+    --background: 240 4% 6%;
+    --foreground: 0 0% 95%;
+
+    --card: 240 5% 11%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 240 5% 11%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Muted Gold accent */
+    --primary: 37 38% 62%;
+    --primary-foreground: 240 4% 6%;
+
+    --secondary: 240 3% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 240 3% 15%;
+    --muted-foreground: 240 2% 71%;
+
+    --accent: 37 38% 62%;
+    --accent-foreground: 240 4% 6%;
+
+    --destructive: 0 69% 62%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 240 2% 19%;
+    --input: 240 2% 19%;
+    --ring: 37 38% 62%;
+
+    --radius: 0.75rem;
+
+    /* Custom colors for the walls */
+    --spotify-green: 122 39% 49%;
+    --youtube-red: 0 69% 62%;
+    --note-bg: 240 3% 20%;
+    --handwritten: 0 0% 95%;
+
+    --sidebar-background: 240 5% 11%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 37 38% 62%;
+    --sidebar-primary-foreground: 240 4% 6%;
+    --sidebar-accent: 240 3% 15%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 240 2% 19%;
+    --sidebar-ring: 37 38% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground antialiased;
+    font-family: 'Nunito', sans-serif;
+    background-color: hsl(var(--background));
+    background-image: url('/images/bg-stars.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .font-handwritten {
+    font-family: 'Kalam', cursive;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* Card hover effects */
+  .music-card {
+    @apply bg-card/90 backdrop-blur-sm rounded-xl shadow-sm border border-border overflow-hidden transition-all duration-300 ease-out;
+  }
+
+  .music-card:hover {
+    @apply shadow-lg -translate-y-1 border-border/80;
+  }
+
+  /* Note styling - white text */
+  .note-bubble {
+    @apply bg-secondary/80 text-foreground font-handwritten text-base px-3 py-1.5 rounded-lg inline-block;
+  }
+
+  /* Skeleton animation */
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 0%,
+      hsl(var(--secondary)) 50%,
+      hsl(var(--muted)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  /* Fade in animation */
+  .fade-in-up {
+    animation: fadeInUp 0.5s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Staggered animations */
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+
+  /* Like button pulse */
+  .like-pulse {
+    animation: likePulse 0.3s ease-out;
+  }
+
+  @keyframes likePulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+
+  /* Soft glow effects */
+  .glow-spotify {
+    box-shadow: 0 4px 20px -4px hsl(var(--spotify-green) / 0.4);
+  }
+
+  .glow-youtube {
+    box-shadow: 0 4px 20px -4px hsl(var(--youtube-red) / 0.4);
+  }
+
+  /* Hero gradient - transparent overlay */
+  .hero-gradient {
+    background: transparent;
+  }
+
+  /* Warm button glow */
+  .btn-glow {
+    @apply relative overflow-hidden;
+  }
+
+  .btn-glow::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: radial-gradient(circle at center, hsl(var(--primary) / 0.2) 0%, transparent 70%);
+  }
+
+  .btn-glow:hover::before {
+    @apply opacity-100;
+  }
+}
